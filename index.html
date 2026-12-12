@@ -398,7 +398,11 @@ css.textContent=[
 '.tp-grp span b{display:block;color:#fff7fa;font-size:14px}',
 '.tp-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1);background:#000;display:none}',
 '.tp.cam .tp-vid{display:block}',
-'.tp.fill .tp-vid{object-fit:cover}',
+'.tp.fill .tp-vid,.tp.shoot .tp-vid{object-fit:cover}',
+'.tp.back .tp-vid{transform:none}',
+'.tp-grid{position:absolute;inset:0;pointer-events:none;display:none;z-index:1;background:linear-gradient(to right,transparent calc(33.33% - .5px),rgba(255,255,255,.4) calc(33.33% - .5px),rgba(255,255,255,.4) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.4) calc(66.66% - .5px),rgba(255,255,255,.4) calc(66.66% + .5px),transparent calc(66.66% + .5px)),linear-gradient(to bottom,transparent calc(33.33% - .5px),rgba(255,255,255,.4) calc(33.33% - .5px),rgba(255,255,255,.4) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.4) calc(66.66% - .5px),rgba(255,255,255,.4) calc(66.66% + .5px),transparent calc(66.66% + .5px))}',
+'.tp.cam.grid .tp-grid{display:block}',
+'.tp.cam.shoot .tp-fillb{display:none!important}',
 '.tp-camonly{display:none!important}',
 '.tp.cam .tp-camonly{display:inline-block!important}',
 '.tp-res{position:absolute;right:10px;top:calc(62px + env(safe-area-inset-top));z-index:2;font-size:11px;color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:2px 7px;display:none}',
@@ -443,7 +447,7 @@ css.textContent=[
 ].join('\n');
 document.head.appendChild(css);
 
-var DEF={size:44,lvl:5,mirror:false,cd:true,align:'left',line:1.45,fill:false};
+var DEF={size:44,lvl:5,mirror:false,cd:true,align:'left',line:1.45,fill:false,q:'4k',grid:false,facing:'user'};
 function load(){var c;try{c=Object.assign({},DEF,JSON.parse(localStorage.getItem(TK)||'{}'))}catch(e){c=Object.assign({},DEF)}
  if(c.lvl==null||isNaN(c.lvl))c.lvl=DEF.lvl;c.lvl=Math.max(1,Math.min(20,Math.round(c.lvl)));return c}
 function save(c){try{localStorage.setItem(TK,JSON.stringify(c))}catch(e){}}
@@ -460,7 +464,7 @@ function tele(s,opt){
   var p=el('p',l.cls||null);if(l.who)p.appendChild(el('span','who',l.who));p.appendChild(document.createTextNode(l.text));tx.appendChild(p)});
  if(!tx.childNodes.length)tx.appendChild(el('p',null,'Is script mein abhi koi line nahi hai.'));
  var vid=el('video','tp-vid');vid.setAttribute('playsinline','');vid.muted=true;vid.autoplay=true;root.appendChild(vid);
- sc.appendChild(tx);root.appendChild(sc);var resB=el('div','tp-res','');root.appendChild(resB);
+ root.appendChild(el('div','tp-grid'));sc.appendChild(tx);root.appendChild(sc);var resB=el('div','tp-res','');root.appendChild(resB);
  root.appendChild(el('div','tp-fade t'));root.appendChild(el('div','tp-fade b'));root.appendChild(el('div','tp-guide'));
  var recInd=el('div','tp-recind','0:00');root.appendChild(recInd);
  var top=el('div','tp-top'),ttl=el('div','ttl',s.title||''),tm=el('div','tm','0:00');
@@ -490,8 +494,11 @@ function tele(s,opt){
  var mB=btn('Mirror','Mirror (glass teleprompter ke liye)',function(){cfg.mirror=!cfg.mirror;apply()});
  var aB=btn('Center','Text center / left',function(){cfg.align=cfg.align==='left'?'center':'left';apply()});
  var cB=btn('3-2-1','Countdown on / off',function(){cfg.cd=!cfg.cd;apply()});
- var fB=btn('Full frame','Poora frame / Fill screen',function(){cfg.fill=!cfg.fill;apply()},'tp-b tp-camonly');
- r2.appendChild(mB);r2.appendChild(aB);r2.appendChild(cB);r2.appendChild(fB);
+ var fB=btn('Full frame','Poora frame / Fill screen',function(){cfg.fill=!cfg.fill;apply()},'tp-b tp-camonly tp-fillb');
+ var flB=btn('🔄 Flip','Front / back camera',function(){cfg.facing=cfg.facing==='user'?'environment':'user';save(cfg);recam()},'tp-b tp-camonly');
+ var qB=btn('4K','Quality 4K / 1080p',function(){cfg.q=cfg.q==='4k'?'1080':'4k';apply();recam()},'tp-b tp-camonly');
+ var gB=btn('Grid','Grid lines on / off',function(){cfg.grid=!cfg.grid;apply()},'tp-b tp-camonly');
+ r2.appendChild(mB);r2.appendChild(aB);r2.appendChild(cB);r2.appendChild(fB);r2.appendChild(flB);r2.appendChild(qB);r2.appendChild(gB);
  bar.appendChild(r1);bar.appendChild(r2);root.appendChild(bar);
  var hint=el('div','tp-hint','Controls ke liye screen touch karo');root.appendChild(hint);
 
@@ -506,7 +513,7 @@ function tele(s,opt){
  function apply(){var anchor=maxPos()?pos/maxPos():0;
   tx.style.fontSize=cfg.size+'px';tx.style.lineHeight=cfg.line;tx.style.textAlign=cfg.align;tx.style.maxWidth=cfg.align==='center'?'1100px':'1000px';
   root.classList.toggle('mirror',cfg.mirror);mB.classList.toggle('on',cfg.mirror);aB.classList.toggle('on',cfg.align==='center');cB.classList.toggle('on',cfg.cd);
-  root.classList.toggle('fill',!!cfg.fill);fB.textContent=cfg.fill?'Fill screen':'Full frame';fntG.upd();save(cfg);
+  root.classList.toggle('fill',!!cfg.fill);fB.textContent=cfg.fill?'Fill screen':'Full frame';qB.textContent=cfg.q==='4k'?'4K':'1080p';qB.classList.toggle('on',cfg.q==='4k');gB.classList.toggle('on',!!cfg.grid);root.classList.toggle('grid',!!cfg.grid);fntG.upd();save(cfg);
   pos=anchor*maxPos();render()}
 
  /* touch: drag to scroll (even while playing), tap = play / pause, first tap on hidden controls only shows them */
@@ -531,20 +538,22 @@ function tele(s,opt){
  async function camOn(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg(framed()?BLOCKED:'Is browser mein camera nahi chal sakta. Chrome ya Safari mein kholo.');return false}
   var A={echoCancellation:true,noiseSuppression:true,autoGainControl:true};
-  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:3840},height:{ideal:2160},frameRate:{ideal:30}},audio:A})}
+  var W=cfg.q==='4k'?3840:1920,H=cfg.q==='4k'?2160:1080;
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:cfg.facing},width:{ideal:W},height:{ideal:H},frameRate:{ideal:30}},audio:A})}
   catch(e1){if(e1&&(e1.name==='NotAllowedError'||e1.name==='SecurityError')){stream=null;msg(framed()?BLOCKED:'Camera / mic ki permission nahi mili. Browser settings mein Allow karo, phir dobara try karo.');return false}
-   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:A})}
+   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:cfg.facing}},audio:A})}
    catch(e){stream=null;msg('Camera start nahi hua: '+(e&&e.message||e));return false}}
   await tune();
   vid.srcObject=stream;try{await vid.play()}catch(e){}vid.onresize=showRes;showRes();
-  root.classList.add('cam');camB.classList.add('on');lockWake();setTimeout(apply,50);return true}
+  root.classList.add('cam');root.classList.toggle('back',cfg.facing==='environment');camB.classList.add('on');lockWake();setTimeout(apply,50);return true}
  async function tune(){var t=stream&&stream.getVideoTracks()[0];if(!t)return;var c={};try{c=t.getCapabilities?t.getCapabilities():{}}catch(e){}
-  try{if(c.width&&c.height&&c.width.max&&c.height.max){var st=t.getSettings();if((st.width||0)*(st.height||0)<c.width.max*c.height.max)await t.applyConstraints({width:{ideal:c.width.max},height:{ideal:c.height.max},frameRate:{ideal:30}})}}catch(e){}
+  try{if(cfg.q==='4k'&&c.width&&c.height&&c.width.max&&c.height.max){var st=t.getSettings();if((st.width||0)*(st.height||0)<c.width.max*c.height.max)await t.applyConstraints({width:{ideal:c.width.max},height:{ideal:c.height.max},frameRate:{ideal:30}})}}catch(e){}
   try{if(c.zoom&&typeof c.zoom.min==='number')await t.applyConstraints({advanced:[{zoom:c.zoom.min}]})}catch(e){}
   try{if(c.focusMode&&c.focusMode.indexOf('continuous')>=0)await t.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
   showRes()}
  function showRes(){var t=stream&&stream.getVideoTracks()[0];if(!t){resB.textContent='';return}var st={};try{st=t.getSettings()}catch(e){}
-  var w=st.width||vid.videoWidth,h=st.height||vid.videoHeight,p=Math.min(w,h);resB.textContent=(p>=2160?'4K':p>=1440?'1440p':p>=1080?'1080p HD':p>=720?'720p':p?p+'p':'')+(w?' · '+w+'×'+h:'')}
+  var w=st.width||vid.videoWidth,h=st.height||vid.videoHeight,p=Math.min(w,h);resB.textContent=(p>=2160?'4K':p>=1440?'1440p':p>=1080?'1080p HD':p>=720?'720p':p?p+'p':'')+(w?' · '+w+'×'+h:'')+(w>h&&matchMedia('(pointer:coarse)').matches?' · phone seedha pakdo (9:16)':'')}
+ async function recam(){if(!stream||isRec())return;stream.getTracks().forEach(function(t){t.stop()});stream=null;await camOn()}
  function camOff(){if(isRec())stopRec();if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}vid.srcObject=null;root.classList.remove('cam');camB.classList.remove('on');setTimeout(apply,50)}
  function toggleCam(){stream?camOff():camOn()}
  function pickMime(){var c=['video/mp4;codecs=avc1,mp4a','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
@@ -597,6 +606,10 @@ function tele(s,opt){
  function close(){camOff();pause();relWake();try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}document.removeEventListener('keydown',key);document.removeEventListener('visibilitychange',vis);removeEventListener('resize',rsz);root.remove();document.body.style.overflow='';try{opener&&opener.focus&&opener.focus()}catch(e){}}
  document.addEventListener('keydown',key);document.addEventListener('visibilitychange',vis);addEventListener('resize',rsz);
  document.body.style.overflow='hidden';document.body.appendChild(root);apply();play.focus();
+ if(opt.shoot){root.classList.add('shoot');root.setAttribute('aria-label','Shoot mode');ttl.textContent='🎬 '+(s.title||'');
+  if(!document.fullscreenElement)fullscreen();
+  setTimeout(function(){try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('portrait').catch(function(){})}catch(e){}},300);
+  camOn()}
  // test hook (read-only numbers for automated checks)
  root._tp={pxps:pxps,pos:function(){return pos},playing:function(){return playing},cfg:cfg,rec:isRec};
 }
@@ -630,7 +643,7 @@ const draw=()=>{
   <p class="lbl">What this reel is about</p>
   <p class="about">${esc(r.about)}</p>
   <div class="time">${w} words · about ${Math.round(w/2.5)} seconds</div>
-  <div class="acts"><button class="fill" data-p="${i}">Practise</button><button class="heart" data-h="${r.n}" aria-pressed="${!!done[r.n]}">${done[r.n]?"♥ Learnt":"♡ Mark learnt"}</button></div>
+  <div class="acts"><button class="fill" data-s="${i}">🎬 Shoot</button><button data-p="${i}">Practise</button><button class="heart" data-h="${r.n}" aria-pressed="${!!done[r.n]}">${done[r.n]?"♥ Learnt":"♡ Mark learnt"}</button></div>
  </div>
  <div class="lines">
   <p class="lbl">Your lines · the first one in the first 3 seconds</p>
@@ -646,6 +659,7 @@ list.addEventListener("click",e=>{
  const h=e.target.closest("[data-h]"),p=e.target.closest("[data-p]"),l=e.target.closest(".ln");
  if(h){const k=h.dataset.h;if(done[k])delete done[k];else done[k]=1;save();draw();return}
  if(p){openP(+p.dataset.p);return}
+ const sh=e.target.closest("[data-s]");if(sh){openP(+sh.dataset.s,true);return}
  if(l&&document.body.classList.contains("memo-on"))l.classList.toggle("show");
 });
 const memo=document.getElementById("memo");
@@ -653,7 +667,7 @@ memo.onclick=()=>{const on=!document.body.classList.contains("memo-on");document
 draw();
 
 /* teleprompter + selfie recorder (tele.js) */
-const openP=i=>{const r=R[i];window.stwTele({title:`${r.n} · ${r.title}`,lines:[...r.lines.map(t=>({text:t})),{text:r.wise,cls:"wise",who:"Wise line"},{text:D.signoff,cls:"end"}]},{home:()=>{const s=document.getElementById(r.n.toLowerCase());if(s)s.scrollIntoView()}})};
+const openP=(i,shoot)=>{const r=R[i];window.stwTele({title:`${r.n} · ${r.title}`,lines:[...r.lines.map(t=>({text:t})),{text:r.wise,cls:"wise",who:"Wise line"},{text:D.signoff,cls:"end"}]},{home:()=>{const s=document.getElementById(r.n.toLowerCase());if(s)s.scrollIntoView()},shoot:!!shoot})};
 }
 </script>
 </body>
