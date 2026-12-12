@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>She Talks Wise · Script Diary</title>
+<meta name="claude:search" content="A pink and gold script book for a presenter's week of ten short reels on history and culture. Each script gives a short brief, the full Hinglish dialogue to memorise, a highlighted wise line and her sign-off, with a memorise mode that hides lines and a full-screen teleprompter with speed and font steppers, a countdown and a selfie camera recorder. It looks like a glamorous vanity mirror with glowing bulbs, a rehearsal notebook and teleprompter in one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, glamorous, encouraging; only what the lead needs to learn her lines.
+   IDEA: a dressing-room vanity, the mirror with bulbs where she rehearses before the shoot.
+   PICTURE: an arched gold mirror ringed with twinkling bulbs, holding her portrait.
+   COLOUR and TYPE: blush ground, berry rose, champagne gold for every "wise" moment; Playfair Display, Great Vibes, Jost.
+   LAYOUT: wordmark + mirror, how to say it, then ten scripts (brief, lines, wise line), teleprompter + selfie recorder (tele.js). */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff3f6,#1c0c15);--ink:light-dark(#3b0f27,#fbe8ef);--soft:light-dark(#7d4a61,#d9aebf);
+--card:light-dark(#ffffff,#2a1220);--blush:light-dark(#ffe1ea,#3a1629);--line:light-dark(#f3c6d4,#4e2238);
+--rose:light-dark(#b0245c,#f48fb6);--gold:light-dark(#9a6d14,#e6bd62);--goldbg:light-dark(#fff4dc,#3a2a12);
+--glass1:light-dark(#ffd6e3,#4a1a33);--glass2:light-dark(#f7a8c4,#7a2a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sig{font-family:"Great Vibes",cursive;color:var(--rose);font-size:clamp(30px,4vw,42px);line-height:1}
+button,.btn{font:500 16px Jost,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--rose);background:transparent;color:var(--rose);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+button:focus-visible,.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.fill{background:var(--rose)!important;color:#fff!important}
+/* wordmark: "Wise" is the hero */
+.mark{font-family:"Playfair Display",serif;line-height:.9;margin:0 0 6px}
+.mark .st{display:block;font-size:clamp(22px,3vw,30px);font-weight:600;color:var(--rose);letter-spacing:.01em}
+.mark .w{display:inline-block;font-size:clamp(76px,11vw,128px);font-weight:700;font-style:italic;color:var(--gold);position:relative;padding-bottom:6px}
+.mark .w::after{content:"";position:absolute;left:4%;right:4%;bottom:0;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.feat{font-size:16px;color:var(--soft);margin:6px 0 22px}
+.feat b{color:var(--ink);font-weight:600}
+.hero{background:linear-gradient(180deg,var(--blush),var(--bg))}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(28px,3.4vw,38px);margin:0 0 12px}
+.lead{color:var(--soft);max-width:56ch;margin:0 0 20px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px;padding:0;list-style:none}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:15px}
+.facts b{color:var(--rose)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.mirror{width:min(100%,420px);margin:0 auto;aspect-ratio:400/540;position:relative}
+.mirror svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bulb{fill:#fff3cf;stroke:#e6bd62;stroke-width:1.5;filter:url(#glow);animation:tw 2.8s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}
+.cap{font:500 13px Jost,sans-serif;fill:var(--soft)}
+/* how to say it */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:24px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.rule h3{font-size:21px;color:var(--rose);margin-bottom:6px}
+.rule p{margin:0;color:var(--soft);font-size:16px}
+.words{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.words span{background:var(--blush);border-radius:14px;padding:8px 14px;font-size:15px}
+h2{font-size:clamp(32px,4vw,44px)}
+.lbl{font-size:14px;font-weight:600;color:var(--rose);margin:0}
+/* scripts */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.jump{display:flex;gap:6px;overflow-x:auto;flex:1 1 320px;padding:2px}
+.jump a{flex:none;min-height:40px;min-width:48px;display:grid;place-items:center;padding:0 12px;border-radius:999px;background:var(--blush);color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
+.jump a.ok{background:var(--goldbg);color:var(--gold)}
+.memo[aria-pressed=true]{background:var(--rose);color:#fff}
+.prog{font-size:15px;color:var(--soft);white-space:nowrap}
+.scripts{display:grid;gap:26px;margin-top:26px}
+.sc{background:var(--card);border:2px solid var(--line);border-radius:30px;padding:clamp(20px,3.4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(18px,3vw,40px);scroll-margin-top:80px}
+.sc.done{border-color:var(--gold)}
+.side{display:flex;flex-direction:column;gap:12px}
+.no{font-family:"Playfair Display",serif;font-size:56px;font-weight:700;color:var(--rose);line-height:1}
+.sc h3{font-size:clamp(24px,2.6vw,30px)}
+.about{margin:0;font-size:16px;color:var(--soft);background:var(--blush);border-radius:18px;padding:14px 16px}
+.time{font-size:15px;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.heart[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+.lines{display:flex;flex-direction:column;gap:14px}
+.ln{margin:0;font-size:clamp(18px,1.8vw,20px);line-height:1.6;cursor:default}
+.ln.hook{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(21px,2.2vw,25px);line-height:1.4}
+.memo-on .ln{cursor:pointer}
+.memo-on .ln:not(.show) .rest{filter:blur(7px);user-select:none}
+.wise{margin:4px 0 0;padding:18px 20px;border-radius:20px;background:var(--goldbg);border:1.5px solid var(--gold)}
+.wise .lbl{color:var(--gold);font-family:"Playfair Display",serif;font-style:italic;font-size:18px;margin-bottom:4px}
+.wise .ln{font-family:"Playfair Display",serif;font-size:clamp(21px,2.2vw,25px);font-weight:600;line-height:1.4}
+.end{color:var(--soft)}
+footer{text-align:center;color:var(--soft);font-size:15px}
+footer .mark .w{font-size:64px}
+@media(max-width:860px){.hgrid,.sc{grid-template-columns:minmax(0,1fr)}.mirror{width:min(100%,320px)}}
+@media(max-width:600px){.no{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.bulb{animation:none}}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+  <div class="wrap hgrid">
+    <div>
+      <h1 class="mark" aria-label="She Talks Wise"><span class="st">She Talks</span><span class="w">Wise</span></h1>
+      <p class="feat">featuring <b>Amreen Zeba</b></p>
+      <h2 style="font-size:clamp(26px,3vw,34px);margin-bottom:12px">Amreen, here are your Week 1 scripts</h2>
+      <p class="lead">Ten reels, ten scripts. Each one starts with a short note on what the reel is about, then your exact lines. Learn them until they sound like you talking, not reading. The gold line in every script is the <b>wise line</b>: it's the heart of the reel, so give it your best moment.</p>
+      <ul class="facts">
+        <li><b>Shoot</b> Wed 9 Dec, morning</li>
+        <li><b>Where</b> Indoor studio</li>
+        <li><b>Each reel</b> 45 – 75 sec</li>
+        <li><b>Language</b> Hinglish</li>
+      </ul>
+      <div class="ctas"><a class="btn fill" href="#scripts">Open the scripts</a><a class="btn" href="#rules">How to say it</a></div>
+    </div>
+    <div class="mirror" aria-label="Portrait of Amreen Zeba in a vanity mirror">
+      <svg viewBox="0 0 400 540" aria-hidden="true">
+        <defs>
+          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc95"/><stop offset=".5" stop-color="#b8862e"/><stop offset="1" stop-color="#f1cf7c"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--glass1)"/><stop offset="1" stop-color="var(--glass2)"/></linearGradient>
+          <clipPath id="arch"><path d="M60 510V200A140 140 0 0 1 340 200V510Z"/></clipPath>
+          <filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <path d="M30 530V196A170 170 0 0 1 370 196V530Z" fill="#8f1d4c" stroke="url(#gold)" stroke-width="6"/>
+        <g clip-path="url(#arch)">
+          <rect x="60" y="60" width="280" height="450" fill="url(#glass)"/>
+          <g id="ph">
+            <circle cx="200" cy="250" r="58" fill="var(--card)" opacity=".55"/>
+            <path d="M95 510C100 400 150 350 200 350S300 400 305 510Z" fill="var(--card)" opacity=".55"/>
+            <text x="200" y="268" text-anchor="middle" font-family="Great Vibes" font-size="54" fill="var(--rose)">AZ</text>
+            <text class="cap" x="200" y="470" text-anchor="middle">Amreen's photo goes here</text>
+          </g>
+          <image id="photo" x="60" y="60" width="280" height="450" preserveAspectRatio="xMidYMin slice" href=""/>
+          <path d="M80 120L150 70L170 70L90 140Z" fill="#fff" opacity=".18"/>
+        </g>
+        <path d="M60 510V200A140 140 0 0 1 340 200V510Z" fill="none" stroke="url(#gold)" stroke-width="3"/>
+        <path id="ring" d="M45 520V198A155 155 0 0 1 355 198V520" fill="none"/>
+        <g id="bulbs"></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="rules">
+  <div class="wrap">
+    <div class="sig">before the camera rolls</div>
+    <h2>How to say it</h2>
+    <div class="rules">
+      <div class="rule"><h3>Hook first, hello later</h3><p>Your first line comes in the first 3 seconds. No "Hi guys". Your name comes only at the very end.</p></div>
+      <div class="rule"><h3>Talk to one friend</h3><p>Imagine one friend inside the camera lens. Look at the lens, not the screen, and talk the way you would over chai.</p></div>
+      <div class="rule"><h3>Easy pace</h3><p>About 2 to 3 words a second. If a script runs past 75 seconds, breathe and slow down rather than rush; we'll trim in the edit.</p></div>
+      <div class="rule"><h3>Give numbers room</h3><p>Pause half a beat before a number, a year or a name: "sirf… 33 kilometre". The pause makes people listen.</p></div>
+      <div class="rule"><h3>Own the wise line</h3><p>Slow down, look straight into the lens, let a small smile come. This is the line people will remember and share.</p></div>
+      <div class="rule"><h3>End clean</h3><p>After your sign-off, hold still and smile for one full second before you move.</p></div>
+    </div>
+    <p class="lbl" style="margin-top:26px">Tricky names this week</p>
+    <div class="words">
+      <span><b>Iltutmish</b> · il-TUT-mish</span><span><b>Murud-Janjira</b> · moo-RUD JUN-jee-ra</span><span><b>Siddi</b> · SID-dee</span>
+      <span><b>Amir Khusrau</b> · a-MEER khus-RO</span><span><b>Sykes-Picot</b> · SYKES pee-KOH</span><span><b>Richthofen</b> · RIKHT-hoh-fen</span>
+      <span><b>Brahmagupta</b> · BRAH-ma-GUP-ta</span><span><b>Malik Ambar</b> · MA-lik UM-bar</span><span><b>radif · qafiya · takhallus</b> · ra-DEEF · QAA-fi-ya · ta-KHUL-lus</span>
+    </div>
+  </div>
+</section>
+
+<div class="bar" id="scripts">
+  <div class="wrap">
+    <nav class="jump" id="jump" aria-label="Jump to a script"></nav>
+    <button class="memo" id="memo" aria-pressed="false">Memorise mode</button>
+    <span class="prog" id="prog">0 of 10 learnt</span>
+  </div>
+</div>
+
+<section class="band" style="padding-top:20px">
+  <div class="wrap">
+    <p class="lead" id="memohint" hidden>Memorise mode is on: only the first words of each line show. Say the line, then tap it to check.</p>
+    <div class="scripts" id="list"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="mark"><span class="st">She Talks</span><span class="w">Wise</span></div>
+  <div style="margin-top:10px">featuring Amreen Zeba</div>
+</footer>
+
+<script>
+/* She Talks Wise · Week 1 scripts. One source for Amreen's page (index.html) and the Editor page (editor.html).
+   Amreen's page reads: n, title, about, lines, wise. No pre-cap or recap of other reels: each script talks only about its own reel. The editor page also reads ed. */
+window.STW = {
+shoot: "Wed 9 Dec, morning · indoor studio",
+signoff: "Main hoon Amreen Zeba, aur ye hai She Talks Wise.",
+reels: [
+{n:"R01",title:"Ek desh, teen naam",
+about:"Why our country has three names (Bharat, Hindustan, India) and where each name comes from. It is the story of the words, not politics.",
+lines:[
+"Ek desh. Teen naam. India, Bharat, Hindustan. Aur inmein se do naam… ek hi nadi se aaye hain.",
+"Pehle, Bharat. Ye naam hamare sabse purane granthon mein milta hai. Rigveda mein Bharata naam ka ek kabeela hai, aur Puranon mein Raja Bharat, jinke naam par ye zameen kehlaayi Bharatvarsh.",
+"Ab Hindustan. Is kahani ki shuruaat hoti hai ek nadi se: Sindhu. Purane Persian log 'S' ko 'H' bolte the. To Sindhu ban gaya Hindu, aur 'stan' matlab zameen. Hindustan: Sindhu ke paar ki zameen.",
+"Aur India? Wahi Sindhu nadi, jab Greek logon tak pahunchi, to ban gayi 'Indos'. Wahan se Latin mein 'India', aur phir English mein.",
+"Aur hamara Samvidhaan, Article 1, pehli hi line mein kehta hai: 'India, that is Bharat'."],
+wise:"Naam teen hain, lekin kahani ek hi hai. Ek nadi, jisne ek desh ko teen naam de diye.",
+ed:{post:"Mon 14 Dec · 1:00 PM",fmt:"One Word Story",cover:"3 NAMES. 1 COUNTRY.",
+visuals:"Studio, Amreen to camera. Inserts: old maps showing each name, Indus river aerial (stock), Constitution Article 1 page.",
+popups:"BHARAT · HINDUSTAN · INDIA as she says each one; 'Sindhu → Hindu → Hindustan'; 'Sindhu → Indos → India'.",
+music:"Soft royalty-free instrumental, low under voice.",
+notes:"Medium sensitivity: keep it about words only, no politics of the name change. Sources: Constitution Art. 1; Britannica 'India: etymology'.",
+caption:"India, Bharat, Hindustan: three names, one land. Which one do you use? 🇮🇳",
+tags:"#SheTalksWise #AmreenZeba #India #Bharat #Hindustan #HistoryReels",pin:"Why India has three names: Bharat, Hindustan, India"}},
+
+{n:"R02",title:"Razia Sultan: Dilli ki Sultan",
+about:"The story of Razia Sultan, the only woman to rule the Delhi Sultanate (1236–1240): how she became Sultan, how she ruled in public, and why the nobles turned against her.",
+lines:[
+"Saal 1236. Dilli ke takht par ek aurat baithti hai. Rani nahi… Sultan.",
+"Unka naam tha Razia. Unke abba, Sultan Iltutmish, ke kai bete the. Phir bhi unhone apna waaris chuna apni beti ko.",
+"Aur Razia ne parde ke peeche se raaj nahi kiya. Woh darbaar mein sabke saamne baithti thi, mardon jaisa qaba aur topi pehenti thi, aur khud fauj lekar maidaan mein jaati thi.",
+"Bas yahi baat darbaar ke kai amiron ko chubh gayi. Saazish hui, bagaawat hui, aur 1240 mein, lagbhag chaar saal ke raaj ke baad, Razia maari gayi.",
+"Unke zamaane ke ek itihaskar ne kuch aisa likha: unmein ek badshah ki saari khoobiyan thi… bas woh mard paida nahi hui thi.",
+"Aaj bhi Purani Dilli mein ek chhoti si kabr hai, jiske baare mein kehte hain ki woh Razia ki hai."],
+wise:"Takht unhe virasat mein mila tha. Lekin izzat? Woh unhone khud kamaayi.",
+ed:{post:"Mon 14 Dec · 7:30 PM",fmt:"Cold Open Story",cover:"DELHI'S ONLY WOMAN SULTAN",
+visuals:"Studio, slow push-in on the first line. Inserts: miniature-style portraits (public domain or licensed), Old Delhi lane (stock), timeline graphic 1236 → 1240.",
+popups:"'1236'; 'SULTAN, not Sultana'; '1240'; the historian's line as a quote card (credit Minhaj-us-Siraj).",
+music:"Royalty-free, slow build; drop it under the historian's line.",
+notes:"Tomb location is attributed, not certain: keep 'kehte hain'. Sources: Tabaqat-i-Nasiri; Britannica 'Raziyya'.",
+caption:"Before queens were 'allowed', Razia Sultan ruled Delhi. Her story in 60 seconds.",
+tags:"#SheTalksWise #AmreenZeba #RaziaSultan #DelhiHistory #WomenInHistory",pin:"Razia Sultan: the woman who ruled Delhi"}},
+
+{n:"R03",title:"33 km ka samundar aur aapka petrol",
+about:"How the Strait of Hormuz, a narrow sea passage between Iran and Oman, affects the price of petrol in India.",
+lines:[
+"Samundar ki ye patti, sabse tang jagah par, sirf 33 kilometre chaudi hai. Aur yahin se guzarta hai duniya ka lagbhag paanchwa hissa tel… aur aapke petrol ka daam bhi.",
+"Iska naam hai Strait of Hormuz. Ek taraf Iran, doosri taraf Oman. Gulf ke deshon ka tel duniya tak pahunchne ka ye sabse bada raasta hai.",
+"Ab India ko dekhiye. Hum apni zaroorat ka lagbhag 85 pratishat kachcha tel bahar se mangwaate hain. Aur uska ek bada hissa isi raaste se hokar aata hai.",
+"To jab bhi yahan tanaav badhta hai, jahaazon ka insurance mehenga hota hai, tel ka daam upar jaata hai… aur der-savere woh aapke petrol pump tak bhi pahunchta hai."],
+wise:"Duniya ki politics door lagti hai. Lekin uska bill aapki jeb tak aata hai.",
+ed:{post:"Tue 15 Dec · 7:30 PM",fmt:"Map Talk",cover:"33 KM = YOUR PETROL PRICE",
+visuals:"Studio with the map on a screen or green screen. Animated zoom to Hormuz, tanker footage (stock), petrol pump (stock).",
+popups:"'33 km'; '~1/5 of world oil'; '~85% of India's crude is imported'.",
+music:"Low pulse, royalty-free.",
+notes:"Check the latest US EIA chokepoint share and PPAC import share the day before the shoot; change the script numbers if they moved.",
+caption:"The world's most important 33 km of water. Watch till the end.",
+tags:"#SheTalksWise #AmreenZeba #Geopolitics #Hormuz #OilPrices",pin:"Strait of Hormuz explained: why it matters to India"}},
+
+{n:"R04",title:"Border seedhi line mein kyun?",
+about:"Why so many borders in Africa, the Middle East and our own subcontinent are straight lines, and who drew them: Berlin 1884, Sykes-Picot 1916, Radcliffe 1947.",
+lines:[
+"Ye border dekhiye. Bilkul seedhi line. Nadiyan aisa nahi karti, pahaad aisa nahi karte. Ruler pakde log aisa karte hain.",
+"1884 mein Berlin mein Europe ke deshon ki ek meeting hui. Mudda tha Africa. Aur us meeting mein ek bhi African shaamil nahi tha.",
+"1916 mein Britain aur France ne chupke se ek samjhauta kiya: Sykes-Picot. Middle East ka naksha kaagaz par baant diya gaya.",
+"Aur 1947. Cyril Radcliffe naam ke ek British vakeel, jo isse pehle kabhi India aaye hi nahi the, unhe lagbhag paanch hafte diye gaye ek line kheenchne ke liye. Woh line Aazadi ke do din baad, 17 August ko, saamne aayi."],
+wise:"Lines kaagaz par kheenchi gayi thi. Lekin unka bojh zameen par logon ne uthaaya.",
+ed:{post:"Wed 16 Dec · 1:00 PM",fmt:"Map Talk",cover:"WHO DREW THESE LINES?",
+visuals:"Studio tabletop: a ruler drawing on a printed map. Archive images: Berlin Conference, Sykes-Picot map, Radcliffe Line map.",
+popups:"'1884 · Berlin'; '1916 · Sykes-Picot'; '1947 · 5 weeks'; '17 Aug 1947'.",
+music:"Royalty-free, serious tone; silence under the 1947 line.",
+notes:"Medium sensitivity: stay factual on 1947, no blame. Partition gets its own reel later. Sources: Britannica; UK National Archives; Radcliffe Award.",
+caption:"Straight borders are never natural. Here's who drew them.",
+tags:"#SheTalksWise #AmreenZeba #Maps #Geopolitics #History",pin:"Why so many borders are straight lines"}},
+
+{n:"R05",title:"Ek dargah, har mazhab",
+about:"The story of Hazrat Nizamuddin Auliya's dargah in Delhi, his disciple Amir Khusrau, and why people of every faith come there. Told from the studio.",
+lines:[
+"Dilli mein ek jagah hai jahan Hindu, Musalman, Sikh, sab ek hi chaukhat par sar jhukaate hain. Kaise?",
+"Ye kahani hai Hazrat Nizamuddin Auliya ki. Chishti silsile ke Sufi sant, jo lagbhag 700 saal pehle Dilli mein rehte the.",
+"Unki khanqah ka langar sabke liye khula tha. Ameer ho ya gareeb, kisi bhi mazhab ka, koi bhooka laut kar nahi jaata tha.",
+"Unke sabse pyaare shagird the Amir Khusrau. Shayar, sangeetkaar, aur qawwali ki parampara unhi se jodi jaati hai. Aaj bhi dono ek hi dargah mein, paas-paas, aaram farmaa rahe hain.",
+"Aur har Thursday ki shaam wahan qawwali hoti hai… aur us bheed mein koi nahi poochta ki kaun kis mazhab ka hai."],
+wise:"Jahan darwaza sabke liye khula ho, wahan imaan baant-ta nahi, jodta hai.",
+ed:{post:"Wed 16 Dec · 7:30 PM",fmt:"Cold Open Story (studio)",cover:"ONE SHRINE. EVERY FAITH.",
+visuals:"Indoor only, no location shoot. Studio with rose petals, a chadar and brass lamps as props. Licensed stock of the dargah and a qawwali evening.",
+popups:"'Hazrat Nizamuddin Auliya · d. 1325'; 'Amir Khusrau'.",
+music:"Licensed qawwali clip or royalty-free Sufi instrumental. Never a remix.",
+notes:"Medium sensitivity: respectful tone, no comparison between faiths. Stock footage must be licensed. Sources: Nizamuddin Auliya biographies; Rekhta.",
+caption:"Thursday evening at Nizamuddin: where every faith sits together.",
+tags:"#SheTalksWise #AmreenZeba #Nizamuddin #Sufi #Qawwali #Delhi",pin:"Nizamuddin Dargah: where all faiths pray together"}},
+
+{n:"R06",title:"Janjira ke African Nawab",
+about:"The Siddis, Indians of African origin, and the sea fort of Janjira in Maharashtra that Siddi rulers held for about 300 years. Also Malik Ambar.",
+lines:[
+"Maharashtra ke samundar mein khada ek qila. Lagbhag 300 saal tak iske hukmaran African mool ke the.",
+"Inhe kehte hain Siddi. Inke purvaj sadiyon pehle East Africa se India aaye. Kuch vyapari the, kuch sipahi, aur bahut se gulaam banakar laaye gaye.",
+"Lekin yahan unhone apni kismat khud likhi. Murud ke paas Janjira ka qila Siddi Nawabon ki taaqat bana. Unki navy itni mazboot thi ki Marathon ne kai baar koshish ki, phir bhi ye qila unke haath nahi aaya.",
+"Aur sirf Janjira nahi. Malik Ambar: Ethiopia mein paida hue, gulaam banakar bechhe gaye… aur aage chalkar Ahmednagar saltanat ke sabse taaqatwar aadmi bane.",
+"1948 mein Janjira riyasat India ka hissa bani. Aur aaj bhi Siddi samudaay Gujarat, Karnataka aur Hyderabad mein rehta hai."],
+wise:"Hamari kahani utni seedhi nahi jitni hamein padhaai gayi. Woh kai rangon se bani hai.",
+ed:{post:"Thu 17 Dec · 7:30 PM",fmt:"Cold Open Story",cover:"AFRICAN RULERS OF AN INDIAN FORT",
+visuals:"Studio. Janjira drone footage (stock), map of the East Africa–India sea route, Malik Ambar portrait (public-domain painting).",
+popups:"'~300 years'; 'Malik Ambar'; '1948'.",
+music:"Royalty-free, sea ambience under the opening.",
+notes:"Don't add 'never conquered'. The Maratha line is about their failed attempts; fact-check before the shoot. Sources: Maharashtra Tourism / ASI; Schomburg Center 'Africans in India'; Britannica 'Siddi'.",
+caption:"India's African history that most of us never learned.",
+tags:"#SheTalksWise #AmreenZeba #Siddi #Janjira #IndianHistory",pin:"The Siddis of Janjira: India's African rulers"}},
+
+{n:"R07",title:"Saat baar basi Dilli",
+about:"Delhi was built again and again by different rulers. The seven old cities in order, and New Delhi as the eighth. Told from the studio.",
+lines:[
+"Dilli kam se kam saat baar basi hai. Aur aap shayad abhi unmein se kisi ek ke upar baithe hain.",
+"Pehli: Qila Rai Pithora, Prithviraj Chauhan ke zamaane ki. Doosri: Siri, jise Alauddin Khilji ne basaaya. Teesri: Tughlaqabad. Chauthi: Jahanpanah. Paanchvi: Ferozabad, aaj ka Feroz Shah Kotla. Chhathi: Dinpanah, Humayun ki, jise Sher Shah ne aage badhaaya. Aur saatvi: Shahjahanabad, yaani aaj ki Purani Dilli.",
+"Har naya badshah, naya shehar. Kabhi suraksha ke liye, kabhi paani ke liye, aur kabhi bas apna naam amar karne ke liye.",
+"Aur 1931 mein Angrezon ne apni nayi rajdhani ka udghaatan kiya: New Delhi. Kuch log ise aathvi Dilli kehte hain."],
+wise:"Shehar mitte nahi. Woh bas naya naam rakh lete hain, aur purane ko apne neeche sambhaal lete hain.",
+ed:{post:"Fri 18 Dec · 1:00 PM",fmt:"Then & Now (studio)",cover:"7 DELHIS. WHICH ONE IS YOURS?",
+visuals:"Indoor only. Delhi map behind Amreen, a dot appears for each city as she names it. Stock or archive shots: Qutb area, Siri, Tughlaqabad, Feroz Shah Kotla, Purana Qila, Red Fort, Rashtrapati Bhavan.",
+popups:"Numbered names 1–7 in sync with her lines; '1931 · New Delhi'.",
+music:"Royalty-free, steady rhythm for the list.",
+notes:"Some historians count more than seven cities; 'kam se kam' covers it. Sources: Delhi Tourism 'Seven Cities'; Percival Spear.",
+caption:"Delhi isn't one city. It's seven. Comment the one you live closest to 👇",
+tags:"#SheTalksWise #AmreenZeba #Delhi #DelhiHistory #SevenCities",pin:"The seven cities of Delhi in 60 seconds"}},
+
+{n:"R08",title:"Ghazal ka chhupa hua structure",
+about:"How a ghazal works, explained with one famous couplet by Ghalib. The couplet is the heart of this reel: say it slowly, with feeling, twice.",
+lines:[
+"Ghalib ki bas do lines suniye…",
+"Hazaron khwahishen aisi ki har khwahish pe dam nikle… Bahut nikle mere armaan, lekin phir bhi kam nikle.",
+"Itni gehri kyun lagti hain? Kyunki ghazal ka ek chhupa hua structure hai.",
+"Ghazal bani hoti hai sher se. Har sher do lines ka, aur apne aap mein poora.",
+"Ab dhyaan se suniye. Dono lines ke aakhir mein ek hi shabd: 'nikle'. Ise kehte hain radif. Aur uske theek pehle ki tuk: 'dam', 'kam'. Ye hai qafiya.",
+"Aur ghazal ke aakhri sher mein shayar aksar apna takhallus, yaani apna qalami naam, chhupa deta hai. 'Ghalib' khud ek takhallus hai. Unka asli naam tha Mirza Asadullah Khan.",
+"Ab ek baar phir suniye… Hazaron khwahishen aisi ki har khwahish pe dam nikle…"],
+wise:"Jo baat seedhe kahi jaaye, woh sunaai deti hai. Jo lay mein kahi jaaye, woh yaad reh jaati hai.",
+ed:{post:"Fri 18 Dec · 7:30 PM",fmt:"Quote & Meaning",cover:"WHY GHALIB HITS DIFFERENT",
+visuals:"Candle-lit studio set, close-ups. The couplet on screen in Urdu script, Roman and English.",
+popups:"Highlight 'nikle' = RADIF and 'dam / kam' = QAFIYA as she says them; 'Mirza Asadullah Khan'.",
+music:"Soft sitar or rubab, royalty-free. Silence under the couplet both times.",
+notes:"Ghalib's work is public domain. Sources: Rekhta.org; Frances Pritchett 'A Desertful of Roses'.",
+caption:"Hazaron khwahishen aisi… the secret of the ghazal, explained.",
+tags:"#SheTalksWise #AmreenZeba #Ghalib #Ghazal #Urdu #Shayari",pin:"How a ghazal works: Ghalib explained"}},
+
+{n:"R09",title:"Silk Road jo sadak thi hi nahi",
+about:"The Silk Road was never one road. It was a web of land and sea routes, named only in 1877, that carried goods and also ideas, such as Buddhism from India to China.",
+lines:[
+"Sab sochte hain Silk Road ek lambi sadak thi, China se Rome tak. Thi hi nahi.",
+"Ye naam bhi bahut naya hai. 1877 mein ek German geographer, Ferdinand von Richthofen, ne pehli baar ise 'Silk Road' kaha.",
+"Asal mein ye raaston ka ek jaal tha. Registaan, pahaad aur samundar paar karte hue. Koi ek vyapari poora raasta tay nahi karta tha. Saamaan haath badalta, shehar badalta, aur aage badhta.",
+"Aur kya kya gaya? Resham, masaale, India ka kapda aur kaali mirch, China ka kaagaz. Aur saath mein gaye vichaar. Buddh dharm India se inhi raaston se hota hua China tak pahuncha."],
+wise:"Raaste sirf saamaan nahi le jaate. Woh soch bhi le jaate hain. Aur soch, resham se kahin aage jaati hai.",
+ed:{post:"Sat 19 Dec · 7:30 PM",fmt:"Myth vs Fact",cover:"MYTH: THE SILK ROAD",
+visuals:"Studio. A single line on a map that breaks into a web; tabletop props: silk, spices, black pepper, paper.",
+popups:"'MYTH' on the first line, 'FACT' on 'Thi hi nahi'; '1877 · Richthofen'.",
+music:"Royalty-free, travel feel.",
+notes:"Sources: UNESCO Silk Roads Programme; Peter Frankopan; Valerie Hansen.",
+caption:"The Silk Road wasn't a road. Here's what it really was.",
+tags:"#SheTalksWise #AmreenZeba #SilkRoad #History #MythVsFact",pin:"The Silk Road myth, explained"}},
+
+{n:"R10",title:"Zero: India ka tohfa",
+about:"How zero became a number you can calculate with, first written down as rules by Brahmagupta in 628 CE, and how it reached the world and your phone.",
+lines:[
+"Aapke phone mein jo kuch hai, sab do digits se bana hai: ek aur zero. Aur inmein se ek, ek number ke roop mein, India se aaya.",
+"'Kuch nahi' ka idea bahut purana hai. Lekin zero ko ek number banana, jise jodo, ghatao, guna karo… woh kaam hua India mein.",
+"628 Isvi mein ganitagya Brahmagupta ne likha: kisi number mein se wahi number ghataao, to zero aata hai. Kisi number mein zero jodo, to woh number wahi rehta hai. Zero ke saath hisaab ke pehle likhe hue niyam.",
+"Wahan se ye idea Arab vidvaanon tak pahuncha, aur 1202 mein Italian ganitagya Fibonacci ne ise Europe tak pahunchaaya.",
+"Aaj aapka har message, har photo, har reel… ek aur zero ka khel hai."],
+wise:"Kabhi kabhi 'kuch nahi' hi sab kuch hota hai.",
+ed:{post:"Sun 20 Dec · 7:30 PM",fmt:"Numbers that Speak",cover:"0 = INDIA'S GIFT",
+visuals:"Studio. Big '0' graphic, binary animation on a phone screen, Brahmasphutasiddhanta page image (credit the source), 'Liber Abaci 1202' title card.",
+popups:"'628 CE · Brahmagupta'; 'n − n = 0'; 'n + 0 = n'; '1202 · Fibonacci'.",
+music:"Royalty-free, light electronic.",
+notes:"Avoid 'India invented maths' overclaims; the claim is zero as a number with rules. Sources: MacTutor; Bodleian Library.",
+caption:"The most powerful number in the world started here.",
+tags:"#SheTalksWise #AmreenZeba #Zero #Brahmagupta #IndianScience",pin:"Zero: how India gave the world nothing (and everything)"}}
+]};
+
+</script>
+<script>
+/* She Talks Wise · teleprompter + selfie recorder.
+   Ported from Scriptbaba tele.js (scripts.sardarjirealtors.com); same behaviour, She Talks Wise branding.
+   Use: window.stwTele({title:"R01 · ...", lines:[{text:"...", cls:"hook"|"wise"|"end", who:"Wise line"}]}, {home:fn})
+   Camera and recording need a normal web page (https or localhost). Inside a claude.ai artifact the
+   browser blocks the camera, so the Camera button explains that instead. */
+(function(){
+var TK='stw_tele_v1';
+var css=document.createElement('style');
+css.textContent=[
+'.tp{position:fixed;inset:0;z-index:80;background:#0b0408;color:#fff7fa;font-family:Jost,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}',
+'.tp-scroll{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}',
+'.tp-text{position:absolute;left:0;right:0;top:0;margin:0 auto;padding:36vh 6vw 70vh;font-weight:600;will-change:transform}',
+'.tp-text p{margin:0 0 .9em}',
+'.tp-text .who{display:block;font-family:Jost,system-ui,sans-serif;font-style:normal;font-size:.36em;font-weight:600;letter-spacing:.08em;color:#f48fb6;margin-bottom:.2em}',
+'.tp-text .wise{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:#f1cf7c}',
+'.tp-text .end{color:#e9c6d4;font-weight:500}',
+'.tp.mirror .tp-scroll{transform:scaleX(-1)}',
+'.tp-guide{position:absolute;left:0;right:0;top:38vh;height:0;border-top:2px solid rgba(230,189,98,.6);pointer-events:none}',
+'.tp-guide:before{content:"";position:absolute;left:6px;top:-9px;border:8px solid transparent;border-left:12px solid #e6bd62}',
+'.tp-fade{position:absolute;left:0;right:0;pointer-events:none}',
+'.tp-fade.t{top:0;height:22vh;background:linear-gradient(#0b0408,transparent)}',
+'.tp-fade.b{bottom:0;height:30vh;background:linear-gradient(transparent,#0b0408)}',
+'.tp-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:linear-gradient(rgba(11,4,8,.9),transparent);z-index:2}',
+'.tp-top .ttl{flex:1;min-width:0;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:15px;color:#f1cf7c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+'.tp-top .tm{font-variant-numeric:tabular-nums;font-size:14px;color:#e9c6d4}',
+'.tp-bar{position:absolute;left:0;right:0;bottom:0;padding:10px 10px calc(12px + env(safe-area-inset-bottom));background:rgba(24,8,16,.96);border-top:1px solid rgba(244,143,182,.28);z-index:2}',
+'.tp-top,.tp-bar,.tp-scroll,.tp-guide{transition:opacity .25s,transform .25s,top .25s}',
+'.tp.hide .tp-top{opacity:0;pointer-events:none}',
+'.tp.hide .tp-bar{opacity:0;transform:translateY(110%);pointer-events:none}',
+'.tp-prog{height:4px;background:#2c1220;border-radius:4px;overflow:hidden;margin-bottom:10px}',
+'.tp-prog div{height:100%;width:0;background:linear-gradient(90deg,#e6bd62,#f6dc95)}',
+'.tp-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}',
+'.tp-b{min-width:44px;height:44px;border-radius:12px;border:1px solid #4e2238;background:#24101b;color:#fff7fa;font:inherit;font-size:15px;font-weight:600;padding:0 10px;cursor:pointer;touch-action:manipulation}',
+'.tp-b.on{border-color:#e6bd62;color:#f6dc95}',
+'.tp-b:focus-visible,.tp-play:focus-visible,.tp-rec:focus-visible{outline:3px solid #f48fb6;outline-offset:2px}',
+'.tp-play{width:64px;height:64px;border-radius:50%;border:0;background:linear-gradient(135deg,#e6bd62,#f6dc95);color:#3a1a05;font-size:26px;cursor:pointer;display:grid;place-items:center;touch-action:manipulation}',
+'.tp-grp{display:flex;align-items:center;gap:4px;background:#1c0b14;border:1px solid #3a1729;border-radius:14px;padding:3px}',
+'.tp-grp span{font-size:11px;color:#d9aebf;min-width:46px;text-align:center;line-height:1.2;font-variant-numeric:tabular-nums}',
+'.tp-grp span b{display:block;color:#fff7fa;font-size:14px}',
+'.tp-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1);background:#000;display:none}',
+'.tp.cam .tp-vid{display:block}',
+'.tp.fill .tp-vid{object-fit:cover}',
+'.tp-camonly{display:none!important}',
+'.tp.cam .tp-camonly{display:inline-block!important}',
+'.tp-res{position:absolute;right:10px;top:calc(62px + env(safe-area-inset-top));z-index:2;font-size:11px;color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:2px 7px;display:none}',
+'.tp.cam .tp-res{display:block}',
+'.tp.hide .tp-res,.tp.recording .tp-res{display:none}',
+'.tp.cam{background:#000}',
+'.tp.cam .tp-scroll{top:calc(62px + env(safe-area-inset-top));bottom:auto;height:30vh;background:rgba(11,4,8,.6);border-radius:0 0 16px 16px}',
+'.tp.cam .tp-text{padding:5vh 5vw 30vh}',
+'.tp.cam .tp-text p{text-shadow:0 2px 6px rgba(0,0,0,.8)}',
+'.tp.cam .tp-guide{top:calc(62px + env(safe-area-inset-top) + 5vh)}',
+'.tp.cam .tp-top{background:rgba(11,4,8,.65)}',
+'.tp.cam .tp-fade{display:none}',
+'.tp.cam .tp-bar{background:rgba(24,8,16,.75)}',
+'.tp.cam .tp-top .ttl{visibility:hidden}',
+'.tp.cam.hide .tp-scroll{top:env(safe-area-inset-top);height:34vh}',
+'.tp.cam.hide .tp-guide{top:calc(env(safe-area-inset-top) + 5vh)}',
+'.tp.recording .tp-top .tm{display:none}',
+'.tp.recording .tp-top .tp-b:not(.cambtn){display:none}',
+'.tp-rec{width:44px;height:44px;flex:none;border-radius:50%;border:3px solid #fff;background:transparent;display:none;place-items:center;cursor:pointer;padding:0}',
+'.tp-rec i{display:block;width:30px;height:30px;border-radius:50%;background:#e5372b;transition:all .2s}',
+'.tp-rec.on i{width:16px;height:16px;border-radius:4px}',
+'.tp.cam .tp-rec{display:grid}',
+'.tp-recind{position:absolute;left:12px;top:calc(14px + env(safe-area-inset-top));z-index:5;display:none;align-items:center;gap:6px;font-size:13px;color:#fff;background:rgba(229,55,43,.9);border-radius:99px;padding:3px 10px;font-variant-numeric:tabular-nums}',
+'.tp-recind:before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:tpbl 1s infinite}',
+'.tp.recording .tp-recind{display:flex}',
+'.tp.hide .tp-recind{left:auto;right:12px;font-size:12px;padding:2px 8px}',
+'@keyframes tpbl{50%{opacity:.2}}',
+'.tp-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#24101b;border:1px solid #e6bd62;border-radius:14px;padding:14px 16px;max-width:86%;text-align:center;font-size:15px;line-height:1.45;z-index:4}',
+'.tp-hint{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:13px;color:rgba(255,255,255,.75);background:rgba(0,0,0,.45);padding:4px 12px;border-radius:99px;z-index:2;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}',
+'.tp.hide .tp-hint.show{opacity:1}',
+'.tp-cd{position:absolute;inset:0;display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:30vmin;font-weight:700;color:#f1cf7c;background:rgba(11,4,8,.6);z-index:3;pointer-events:none}',
+'.tp-save{position:fixed;inset:0;z-index:10000;background:rgba(11,4,8,.88);display:grid;place-items:center;padding:16px;font-family:Jost,system-ui,sans-serif;color:#fff7fa}',
+'.tp-save .bx{width:100%;max-width:420px;background:#1c0b14;border:1px solid rgba(230,189,98,.45);border-radius:18px;padding:14px}',
+'.tp-save video{width:100%;max-height:50vh;border-radius:12px;background:#000;display:block}',
+'.tp-save h3{margin:0 0 10px;font-family:"Playfair Display",Georgia,serif;color:#f6dc95;font-size:19px}',
+'.tp-save .rw{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}',
+'.tp-save .rw>*{flex:1;min-width:120px;min-height:44px;text-align:center;text-decoration:none;border-radius:12px;padding:11px;font:inherit;font-weight:600;border:1px solid #4e2238;background:#24101b;color:#fff7fa;cursor:pointer}',
+'.tp-save .rw .g{background:linear-gradient(135deg,#e6bd62,#f6dc95);color:#3a1a05;border:0}',
+'.tp-save .rw .r{color:#ff8a80;border-color:rgba(255,138,128,.4)}',
+'.tp-save p{font-size:13px;color:#d9aebf;margin:8px 0 0}',
+'@media(prefers-reduced-motion:reduce){.tp-top,.tp-bar,.tp-scroll,.tp-guide,.tp-hint{transition:none}.tp-recind:before{animation:none}}'
+].join('\n');
+document.head.appendChild(css);
+
+var DEF={size:44,lvl:5,mirror:false,cd:true,align:'left',line:1.45,fill:false};
+function load(){var c;try{c=Object.assign({},DEF,JSON.parse(localStorage.getItem(TK)||'{}'))}catch(e){c=Object.assign({},DEF)}
+ if(c.lvl==null||isNaN(c.lvl))c.lvl=DEF.lvl;c.lvl=Math.max(1,Math.min(20,Math.round(c.lvl)));return c}
+function save(c){try{localStorage.setItem(TK,JSON.stringify(c))}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function btn(lbl,title,fn,cls){var b=el('button',cls||'tp-b',lbl);b.type='button';if(title){b.title=title;b.setAttribute('aria-label',title)}b.addEventListener('click',function(e){e.stopPropagation();fn()});return b}
+function framed(){try{return window.self!==window.top}catch(e){return true}}
+
+function tele(s,opt){
+ opt=opt||{};
+ var cfg=load(),playing=false,raf=0,last=0,pos=0,wake=null,hideT=0,cdT=0,elapsed=0,opener=document.activeElement;
+ var root=el('div','tp'+(cfg.mirror?' mirror':''));root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Teleprompter');
+ var sc=el('div','tp-scroll'),tx=el('div','tp-text');
+ (s.lines||[]).filter(function(l){return l.text&&String(l.text).trim()}).forEach(function(l){
+  var p=el('p',l.cls||null);if(l.who)p.appendChild(el('span','who',l.who));p.appendChild(document.createTextNode(l.text));tx.appendChild(p)});
+ if(!tx.childNodes.length)tx.appendChild(el('p',null,'Is script mein abhi koi line nahi hai.'));
+ var vid=el('video','tp-vid');vid.setAttribute('playsinline','');vid.muted=true;vid.autoplay=true;root.appendChild(vid);
+ sc.appendChild(tx);root.appendChild(sc);var resB=el('div','tp-res','');root.appendChild(resB);
+ root.appendChild(el('div','tp-fade t'));root.appendChild(el('div','tp-fade b'));root.appendChild(el('div','tp-guide'));
+ var recInd=el('div','tp-recind','0:00');root.appendChild(recInd);
+ var top=el('div','tp-top'),ttl=el('div','ttl',s.title||''),tm=el('div','tm','0:00');
+ var camB=btn('📷 Camera','Camera on / off',toggleCam);camB.classList.add('cambtn');
+ var recB=el('button','tp-rec');recB.type='button';recB.title='Record';recB.setAttribute('aria-label','Record');recB.appendChild(el('i'));recB.addEventListener('click',function(e){e.stopPropagation();toggleRec()});
+ top.appendChild(ttl);top.appendChild(tm);top.appendChild(camB);top.appendChild(recB);
+ top.appendChild(btn('⌂','Home',function(){close();if(opt.home)opt.home()}));top.appendChild(btn('✕','Band karo',close));root.appendChild(top);
+ var bar=el('div','tp-bar'),pr=el('div','tp-prog'),prf=el('div');pr.appendChild(prf);bar.appendChild(pr);
+ var r1=el('div','tp-row'),r2=el('div','tp-row');r2.style.marginTop='8px';
+ var play=btn('▶','Play / Pause',toggle,'tp-play');
+ r1.appendChild(btn('⏮','Shuru se',restart));
+ r1.appendChild(btn('− 5s','5 second peeche',function(){jump(-1)}));
+ r1.appendChild(play);
+ r1.appendChild(btn('+ 5s','5 second aage',function(){jump(1)}));
+ r1.appendChild(btn('⛶','Full screen',fullscreen));
+ // stepper: one tap = one step, press and hold repeats (after 420 ms, then every 110 ms)
+ function grp(name,get,dn,up){var g=el('div','tp-grp'),v=el('span');function upd(){v.innerHTML=name+'<b>'+get()+'</b>'}
+  function mk(lbl,t,fn){var b=el('button','tp-b',lbl);b.type='button';b.title=t;b.setAttribute('aria-label',t);var rt=0,ri=0,fired=false;
+   function stop(){clearTimeout(rt);clearInterval(ri)}
+   b.addEventListener('pointerdown',function(e){e.stopPropagation();fired=true;fn();upd();stop();rt=setTimeout(function(){ri=setInterval(function(){fn();upd()},110)},420)});
+   ['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,stop)});
+   b.addEventListener('click',function(e){e.stopPropagation();if(!fired){fn();upd()}fired=false});return b}
+  g.appendChild(mk('−',name+' kam',dn));g.appendChild(v);g.appendChild(mk('+',name+' zyada',up));upd();g.upd=upd;return g}
+ var spdG=grp('Speed',function(){return cfg.lvl},function(){cfg.lvl=Math.max(1,cfg.lvl-1);save(cfg)},function(){cfg.lvl=Math.min(20,cfg.lvl+1);save(cfg)});
+ var fntG=grp('Font',function(){return cfg.size},function(){cfg.size=Math.max(18,cfg.size-2);apply()},function(){cfg.size=Math.min(140,cfg.size+2);apply()});
+ r2.appendChild(spdG);r2.appendChild(fntG);
+ var mB=btn('Mirror','Mirror (glass teleprompter ke liye)',function(){cfg.mirror=!cfg.mirror;apply()});
+ var aB=btn('Center','Text center / left',function(){cfg.align=cfg.align==='left'?'center':'left';apply()});
+ var cB=btn('3-2-1','Countdown on / off',function(){cfg.cd=!cfg.cd;apply()});
+ var fB=btn('Full frame','Poora frame / Fill screen',function(){cfg.fill=!cfg.fill;apply()},'tp-b tp-camonly');
+ r2.appendChild(mB);r2.appendChild(aB);r2.appendChild(cB);r2.appendChild(fB);
+ bar.appendChild(r1);bar.appendChild(r2);root.appendChild(bar);
+ var hint=el('div','tp-hint','Controls ke liye screen touch karo');root.appendChild(hint);
+
+ /* scroll engine: float position + translate3d inside rAF, real elapsed time, dt capped at 0.1 s */
+ function maxPos(){return Math.max(0,tx.offsetHeight-sc.clientHeight)}
+ function render(){var m=maxPos();if(pos<0)pos=0;if(pos>m)pos=m;tx.style.transform='translate3d(0,'+(-pos)+'px,0)';prf.style.width=(m>0?pos/m*100:0)+'%'}
+ function pxps(){return (8+cfg.lvl*9)*(cfg.size/44)} // reading pace stays the same when the font changes
+ function step(t){if(!playing)return;var dt=last?(t-last)/1000:0;last=t;if(dt>0.1)dt=0.1;
+  if(!drag)pos+=pxps()*dt;elapsed+=dt;tm.textContent=fmt(elapsed);render();
+  if(pos>=maxPos()&&!drag){pause();return}
+  raf=requestAnimationFrame(step)}
+ function apply(){var anchor=maxPos()?pos/maxPos():0;
+  tx.style.fontSize=cfg.size+'px';tx.style.lineHeight=cfg.line;tx.style.textAlign=cfg.align;tx.style.maxWidth=cfg.align==='center'?'1100px':'1000px';
+  root.classList.toggle('mirror',cfg.mirror);mB.classList.toggle('on',cfg.mirror);aB.classList.toggle('on',cfg.align==='center');cB.classList.toggle('on',cfg.cd);
+  root.classList.toggle('fill',!!cfg.fill);fB.textContent=cfg.fill?'Fill screen':'Full frame';fntG.upd();save(cfg);
+  pos=anchor*maxPos();render()}
+
+ /* touch: drag to scroll (even while playing), tap = play / pause, first tap on hidden controls only shows them */
+ var drag=null;
+ sc.addEventListener('pointerdown',function(e){drag={y:e.clientY,p:pos,moved:false,wasHidden:root.classList.contains('hide')};poke();try{sc.setPointerCapture(e.pointerId)}catch(x){}});
+ sc.addEventListener('pointermove',function(e){if(!drag)return;var dy=e.clientY-drag.y;if(Math.abs(dy)>6)drag.moved=true;if(drag.moved){pos=drag.p-dy;render()}});
+ sc.addEventListener('pointerup',function(){if(!drag)return;var d=drag;drag=null;last=0;if(!d.moved&&!d.wasHidden)toggle()});
+ sc.addEventListener('pointercancel',function(){drag=null;last=0});
+ sc.addEventListener('wheel',function(e){e.preventDefault();pos+=e.deltaY;render();poke()},{passive:false});
+
+ /* auto-hide: 2.5 s after the last touch while playing or recording */
+ function showUI(){root.classList.remove('hide');clearTimeout(hideT)}
+ function autoHide(){clearTimeout(hideT);if(playing||isRec())hideT=setTimeout(function(){if(playing||isRec()){root.classList.add('hide');if(!hint.dataset.done){hint.dataset.done=1;hint.classList.add('show');setTimeout(function(){hint.classList.remove('show')},2500)}}},2500)}
+ function poke(){showUI();autoHide()}
+ root.addEventListener('pointerdown',function(e){if(sc.contains(e.target))return;poke()},true);
+
+ /* camera + record */
+ var stream=null,rec=null,chunks=[],recT=0,recStart=0,recMime='';
+ function isRec(){return !!(rec&&rec.state!=='inactive')}
+ function msg(t){var m=el('div','tp-msg',t);root.appendChild(m);setTimeout(function(){m.remove()},5000)}
+ var BLOCKED='Is page par browser camera band rakhta hai (yeh Claude ke andar khula hai). Camera aur recording ke liye Studio link apne phone ke Chrome ya Safari mein kholo.';
+ async function camOn(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg(framed()?BLOCKED:'Is browser mein camera nahi chal sakta. Chrome ya Safari mein kholo.');return false}
+  var A={echoCancellation:true,noiseSuppression:true,autoGainControl:true};
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:3840},height:{ideal:2160},frameRate:{ideal:30}},audio:A})}
+  catch(e1){if(e1&&(e1.name==='NotAllowedError'||e1.name==='SecurityError')){stream=null;msg(framed()?BLOCKED:'Camera / mic ki permission nahi mili. Browser settings mein Allow karo, phir dobara try karo.');return false}
+   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:A})}
+   catch(e){stream=null;msg('Camera start nahi hua: '+(e&&e.message||e));return false}}
+  await tune();
+  vid.srcObject=stream;try{await vid.play()}catch(e){}vid.onresize=showRes;showRes();
+  root.classList.add('cam');camB.classList.add('on');lockWake();setTimeout(apply,50);return true}
+ async function tune(){var t=stream&&stream.getVideoTracks()[0];if(!t)return;var c={};try{c=t.getCapabilities?t.getCapabilities():{}}catch(e){}
+  try{if(c.width&&c.height&&c.width.max&&c.height.max){var st=t.getSettings();if((st.width||0)*(st.height||0)<c.width.max*c.height.max)await t.applyConstraints({width:{ideal:c.width.max},height:{ideal:c.height.max},frameRate:{ideal:30}})}}catch(e){}
+  try{if(c.zoom&&typeof c.zoom.min==='number')await t.applyConstraints({advanced:[{zoom:c.zoom.min}]})}catch(e){}
+  try{if(c.focusMode&&c.focusMode.indexOf('continuous')>=0)await t.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
+  showRes()}
+ function showRes(){var t=stream&&stream.getVideoTracks()[0];if(!t){resB.textContent='';return}var st={};try{st=t.getSettings()}catch(e){}
+  var w=st.width||vid.videoWidth,h=st.height||vid.videoHeight,p=Math.min(w,h);resB.textContent=(p>=2160?'4K':p>=1440?'1440p':p>=1080?'1080p HD':p>=720?'720p':p?p+'p':'')+(w?' · '+w+'×'+h:'')}
+ function camOff(){if(isRec())stopRec();if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}vid.srcObject=null;root.classList.remove('cam');camB.classList.remove('on');setTimeout(apply,50)}
+ function toggleCam(){stream?camOff():camOn()}
+ function pickMime(){var c=['video/mp4;codecs=avc1,mp4a','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  if(!window.MediaRecorder)return null;for(var i=0;i<c.length;i++){try{if(MediaRecorder.isTypeSupported(c[i]))return c[i]}catch(e){}}return ''}
+ function startRec(){var m=pickMime();if(m===null){msg('Is browser mein recording support nahi hai. Chrome ya Safari ka naya version try karo.');return}
+  chunks=[];try{rec=new MediaRecorder(stream,m?{mimeType:m,videoBitsPerSecond:12000000,audioBitsPerSecond:128000}:{})}catch(e){try{rec=new MediaRecorder(stream)}catch(x){msg('Recording start nahi hui.');return}}
+  recMime=rec.mimeType||m||'video/webm';
+  rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+  rec.onstop=function(){var b=new Blob(chunks,{type:recMime});chunks=[];root.classList.remove('recording');recB.classList.remove('on');clearInterval(recT);showUI();if(b.size)saveDlg(b)};
+  rec.start(1000);recStart=Date.now();root.classList.add('recording');recB.classList.add('on');recInd.textContent='0:00';
+  recT=setInterval(function(){recInd.textContent=fmt((Date.now()-recStart)/1000)},500);lockWake();autoHide()}
+ function stopRec(){try{if(isRec())rec.stop()}catch(e){}pause()}
+ async function toggleRec(){if(isRec()){stopRec();return}
+  if(!stream){if(!(await camOn()))return}
+  countdown(function(){startRec();if(!playing)start()})}
+ function countdown(fn){clearInterval(cdT);var old=root.querySelector('.tp-cd');if(old)old.remove();if(!cfg.cd){fn();return}
+  var n=3,c=el('div','tp-cd',String(n));root.appendChild(c);cdT=setInterval(function(){n--;if(n<=0){clearInterval(cdT);c.remove();fn()}else c.textContent=n},800)}
+ function saveDlg(blob){var ext=/mp4/.test(recMime)?'mp4':'webm';
+  var d0=new Date(),stamp=d0.getFullYear()+String(d0.getMonth()+1).padStart(2,'0')+String(d0.getDate()).padStart(2,'0')+'_'+String(d0.getHours()).padStart(2,'0')+String(d0.getMinutes()).padStart(2,'0');
+  var name=(s.title||'reel').replace(/[^A-Za-z0-9 _-]/g,'').trim().replace(/\s+/g,'_').slice(0,40)+'_'+stamp+'.'+ext;
+  var url=URL.createObjectURL(blob),file=null;try{file=new File([blob],name,{type:recMime})}catch(e){}
+  var d=el('div','tp-save'),bx=el('div','bx');d.setAttribute('role','dialog');d.setAttribute('aria-label','Video ready');bx.appendChild(el('h3',null,'Video ready ✓'));
+  var pv=el('video');pv.src=url;pv.controls=true;pv.setAttribute('playsinline','');bx.appendChild(pv);
+  var rw=el('div','rw'),a=el('a','g','⬇ Save');a.href=url;a.download=name;rw.appendChild(a);
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){var sh=el('button',null,'Share / Photos');sh.type='button';sh.onclick=async function(){try{await navigator.share({files:[file],title:s.title})}catch(e){}};rw.appendChild(sh)}
+  var dc=el('button','r','Discard');dc.type='button';dc.onclick=function(){if(dc.dataset.c){d.remove();URL.revokeObjectURL(url)}else{dc.dataset.c=1;dc.textContent='Pakka? Dobara dabao'}};rw.appendChild(dc);
+  var cl=el('button',null,'Close');cl.type='button';cl.onclick=function(){d.remove()};rw.appendChild(cl);
+  bx.appendChild(rw);bx.appendChild(el('p',null,'iPhone par: Share → Save Video se Photos mein jayega. Close karne se pehle Save zaroor karo.'));
+  d.appendChild(bx);document.body.appendChild(d)}
+ function fmt(t){t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+ async function lockWake(){try{if('wakeLock' in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',function(){wake=null})}}catch(e){}}
+ function relWake(){try{if(wake){wake.release();wake=null}}catch(e){}}
+ function start(){if(pos>=maxPos())pos=0;playing=true;last=0;play.textContent='❚❚';lockWake();cancelAnimationFrame(raf);raf=requestAnimationFrame(step);autoHide()}
+ function play_(){if(playing)return;countdown(start)}
+ function pause(){playing=false;cancelAnimationFrame(raf);clearInterval(cdT);var c=root.querySelector('.tp-cd');if(c)c.remove();play.textContent='▶';if(!isRec())showUI();if(!stream)relWake()}
+ function toggle(){(playing||root.querySelector('.tp-cd'))?pause():play_()}
+ function restart(){pause();pos=0;elapsed=0;tm.textContent='0:00';render()}
+ function jump(d){pos+=d*pxps()*5;render()}
+ function fullscreen(){try{if(document.fullscreenElement)document.exitFullscreen();else (root.requestFullscreen||root.webkitRequestFullscreen).call(root)}catch(e){}}
+ function key(e){var k=e.key;
+  if(e.code==='Space'||k==='Enter'||k==='MediaPlayPause'){e.preventDefault();toggle()}
+  else if(k==='Escape'&&!document.fullscreenElement){close();return}
+  else if(k==='ArrowUp'||k==='+'||k==='='){e.preventDefault();cfg.lvl=Math.min(20,cfg.lvl+1);save(cfg);spdG.upd()}
+  else if(k==='ArrowDown'||k==='-'){e.preventDefault();cfg.lvl=Math.max(1,cfg.lvl-1);save(cfg);spdG.upd()}
+  else if(k==='PageDown'||k==='ArrowRight'){e.preventDefault();jump(1)}
+  else if(k==='PageUp'||k==='ArrowLeft'){e.preventDefault();jump(-1)}
+  poke()}
+ function vis(){if(document.visibilityState==='visible'&&(playing||stream))lockWake()}
+ function rsz(){render()}
+ function close(){camOff();pause();relWake();try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}document.removeEventListener('keydown',key);document.removeEventListener('visibilitychange',vis);removeEventListener('resize',rsz);root.remove();document.body.style.overflow='';try{opener&&opener.focus&&opener.focus()}catch(e){}}
+ document.addEventListener('keydown',key);document.addEventListener('visibilitychange',vis);addEventListener('resize',rsz);
+ document.body.style.overflow='hidden';document.body.appendChild(root);apply();play.focus();
+ // test hook (read-only numbers for automated checks)
+ root._tp={pxps:pxps,pos:function(){return pos},playing:function(){return playing},cfg:cfg,rec:isRec};
+}
+window.stwTele=tele;
+})();
+
+</script>
+<script>
+{
+const D=window.STW,R=D.reels;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="stw-learnt-w1";
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const words=r=>[...r.lines,r.wise,D.signoff].join(" ").split(/\s+/).length;
+const split=t=>{const w=t.split(" ");return w.length<=4?[t,""]:[w.slice(0,4).join(" "),w.slice(4).join(" ")]};
+const ln=(t,c)=>{const[a,b]=split(t);return `<p class="ln ${c||""}"><span>${esc(a)}</span>${b?` <span class="rest">${esc(b)}</span>`:""}</p>`};
+
+/* mirror bulbs */
+const ring=document.getElementById("ring");
+if(ring.getTotalLength){const L=ring.getTotalLength(),N=22;let s="";for(let i=0;i<N;i++){const p=ring.getPointAtLength(L*i/(N-1));s+=`<circle class="bulb" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="8" style="animation-delay:${(i%5)*.45}s"/>`}document.getElementById("bulbs").innerHTML=s}
+if(document.getElementById("photo").getAttribute("href"))document.getElementById("ph").style.display="none";
+
+const list=document.getElementById("list"),jump=document.getElementById("jump");
+const draw=()=>{
+ list.innerHTML=R.map((r,i)=>{const w=words(r);return `
+<article class="sc${done[r.n]?" done":""}" id="${r.n.toLowerCase()}">
+ <div class="side">
+  <div class="no">${r.n}</div>
+  <h3>${esc(r.title)}</h3>
+  <p class="lbl">What this reel is about</p>
+  <p class="about">${esc(r.about)}</p>
+  <div class="time">${w} words · about ${Math.round(w/2.5)} seconds</div>
+  <div class="acts"><button class="fill" data-p="${i}">Practise</button><button class="heart" data-h="${r.n}" aria-pressed="${!!done[r.n]}">${done[r.n]?"♥ Learnt":"♡ Mark learnt"}</button></div>
+ </div>
+ <div class="lines">
+  <p class="lbl">Your lines · the first one in the first 3 seconds</p>
+  ${r.lines.map((t,j)=>ln(t,j?"":"hook")).join("")}
+  <div class="wise"><p class="lbl">The wise line</p>${ln(r.wise)}</div>
+  ${ln(D.signoff,"end")}
+ </div>
+</article>`}).join("");
+ jump.innerHTML=R.map(r=>`<a href="#${r.n.toLowerCase()}" class="${done[r.n]?"ok":""}">${r.n}</a>`).join("");
+ document.getElementById("prog").textContent=`${R.filter(r=>done[r.n]).length} of 10 learnt`;
+};
+list.addEventListener("click",e=>{
+ const h=e.target.closest("[data-h]"),p=e.target.closest("[data-p]"),l=e.target.closest(".ln");
+ if(h){const k=h.dataset.h;if(done[k])delete done[k];else done[k]=1;save();draw();return}
+ if(p){openP(+p.dataset.p);return}
+ if(l&&document.body.classList.contains("memo-on"))l.classList.toggle("show");
+});
+const memo=document.getElementById("memo");
+memo.onclick=()=>{const on=!document.body.classList.contains("memo-on");document.body.classList.toggle("memo-on",on);memo.setAttribute("aria-pressed",on);document.getElementById("memohint").hidden=!on;document.querySelectorAll(".ln.show").forEach(x=>x.classList.remove("show"))};
+draw();
+
+/* teleprompter + selfie recorder (tele.js) */
+const openP=i=>{const r=R[i];window.stwTele({title:`${r.n} · ${r.title}`,lines:[...r.lines.map(t=>({text:t})),{text:r.wise,cls:"wise",who:"Wise line"},{text:D.signoff,cls:"end"}]},{home:()=>{const s=document.getElementById(r.n.toLowerCase());if(s)s.scrollIntoView()}})};
+}
+</script>
+</body>
+</html>
